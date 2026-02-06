@@ -26,7 +26,3 @@ class FuncionarioDAO(BaseDAO[Funcionario]):
   def delete_by_cpf(self, cpf: str) -> bool:
     """Deleta um funcionário pelo CPF"""
     return self.delete('cpf', cpf)
-  def update(self, cpf, dados):
-    ...
-  def delete(self, cpf):
-    ...
