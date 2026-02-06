@@ -1,0 +1,8 @@
+@app.route('/funcionario/delete/<string:pk>', methods=['GET', 'POST'])
+def delete(pk):
+    if request.method == 'POST':
+        funcionario_dao.delete(pk)
+        return redirect(url_for('index'))
+
+    funcionario = funcionario_dao.read('cpf', pk)
+    return render_template('delete.html', funcionario=funcionario, datetime=datetime)

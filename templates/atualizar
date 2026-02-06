@@ -1,0 +1,15 @@
+@app.route('/funcionario/edit/<string:pk>', methods=['GET', 'POST'])
+def update(pk):
+    if request.method == 'POST':
+        dados = {
+            "nome": request.form['nome'],
+            "email": request.form['email'],
+            "cargo": request.form['cargo'],
+            "salario": request.form['salario']
+        }
+
+        funcionario_dao.update(pk, dados)
+        return redirect(url_for('index'))
+
+    funcionario = funcionario_dao.read('cpf', pk)
+    return render_template('edit.html', funcionario=funcionario, datetime=datetime)
